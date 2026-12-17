@@ -9,10 +9,11 @@ the hourly Solana bars replay (FARTCOIN, JITOSOL, POPCAT, RAY, SOL, WETH, WIF).
 
 Every 12 hours it scores each asset by volatility-adjusted momentum: the
 average of its 12-hour and 24-hour log returns, each divided by the realised
-volatility over that horizon. It holds the top four positive scores at 25% of
+volatility over that horizon. It holds the top five positive scores at 20% of
 equity each, keeps only a small two-name probe when nothing scores positive,
-and sells any holding that drops more than 3% over a trailing 6 hours between
-rebalances. Sells settle before the buys they fund (deferred one bar), and buy
+and sells any holding that drops more than 10% over a trailing 6 hours between
+rebalances (a crash guard; tighter exits sold into mean-reverting dips on the
+dev window). Sells settle before the buys they fund (deferred one bar), and buy
 sizes respect the weight cap, available cash and a pool-impact ceiling. The
 bot is a pure function of the bars it has seen, so repeated runs produce
 byte-identical action logs.

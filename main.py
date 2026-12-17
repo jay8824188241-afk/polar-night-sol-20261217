@@ -9,9 +9,12 @@ recent drift is positive once scaled by how violently they got there:
                   returns over L bars * sqrt(L))
 
 Every 12 bars (first decision after 24 bars of history, or right after a
-warm-up if one is supplied) it targets the four highest-scoring symbols with
-a positive score at 25% of equity each -- the per-symbol weight cap, so a
-full book is fully invested while a weak tape leaves it partly in cash. If
+warm-up if one is supplied) it targets the five highest-scoring symbols with
+a positive score at 20% of equity each, so a full book is fully invested
+while a weak tape leaves it partly in cash. Five names at 20% replaced the
+original four at the 25% weight cap after dev-window grading: the wider
+book cut both max drawdown and fee churn, since a name dropping out of the
+top five forces a smaller rotation than one dropping out of the top four. If
 nothing scores positive it still keeps a small 12.5% probe in the two least
 bad names, so it is positioned for a turn instead of frozen out.
 
@@ -42,8 +45,8 @@ import makefun_bars
 FAST_BARS = 12          # short momentum horizon (hours)
 SLOW_BARS = 24          # long momentum horizon (hours)
 REBALANCE_EVERY = 12    # bars between target recomputations
-TOP_N = 4               # max names held at full weight
-FULL_WEIGHT = 0.25      # target weight per pick (== caps.max_weight_bps here)
+TOP_N = 5               # max names held at full weight
+FULL_WEIGHT = 0.20      # target weight per pick (TOP_N * this == fully invested)
 PROBE_N = 2             # names held when nothing scores positive
 PROBE_WEIGHT = 0.125
 EXIT_LOOKBACK = 6       # hours for the fast-drop exit
