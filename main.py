@@ -15,9 +15,12 @@ full book is fully invested while a weak tape leaves it partly in cash. If
 nothing scores positive it still keeps a small 12.5% probe in the two least
 bad names, so it is positioned for a turn instead of frozen out.
 
-Between rebalances, a held symbol that drops more than 3% over the trailing
-6 hours is sold outright: hourly crypto reversals are fast, and the next
-scheduled rebalance may be half a day away.
+Between rebalances, a held symbol that drops more than 5% over the trailing
+6 hours is sold outright. The threshold started at 3%, but grading on the
+dev window showed that was inside normal hourly noise for these names: it
+sold into dips that mean-reverted before the next rebalance and paid the
+round-trip fees for the privilege. 5% keeps the exit for genuine breaks
+while letting ordinary pullbacks ride to the next scheduled rotation.
 
 Order plumbing: sells go out in the reply that decides them; buys that
 depend on their proceeds are deferred one batch (a sell never funds a buy
@@ -42,7 +45,7 @@ FULL_WEIGHT = 0.25      # target weight per pick (== caps.max_weight_bps here)
 PROBE_N = 2             # names held when nothing scores positive
 PROBE_WEIGHT = 0.125
 EXIT_LOOKBACK = 6       # hours for the fast-drop exit
-EXIT_DROP = -0.03       # sell if trailing EXIT_LOOKBACK log return < this
+EXIT_DROP = -0.05       # sell if trailing EXIT_LOOKBACK log return < this
 MAX_SLIPPAGE_BPS = 2500
 MAX_IMPACT_BPS = 60
 TRIM_BAND = 0.02        # ignore target drift smaller than 2% of equity
